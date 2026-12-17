@@ -18,9 +18,11 @@ neo4j:
   disableLookups: true
   neo4j:
     name: neo4jv2025-internal
+    # OPS-3077: measured over 7 days: avg 0.1 CPU, p95 0.11, short 1-min peaks ~1.8 (absorbed
+    # by the 2 CPU limit, 0.1% throttling). Memory: RSS peak 2.4Gi, no OOM -> kept at 3Gi.
     resources:
       requests:
-        cpu: 1000m
+        cpu: 500m
         memory: "3Gi"
       limits:
         cpu: 2000m
